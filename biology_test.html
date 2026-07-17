@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Биология — Деңгей анықтау тесті</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#e7f2ec;
+    --ink-dim:#9db8ac;
+    --bg-0:#0d1f1a;
+    --bg-1:#12291f;
+    --bg-2:#16332a;
+    --card:#15251f;
+    --gold:#5fb88a;
+    --gold-dim:#3d7a5c;
+    --turquoise:#7fd1c8;
+    --good:#4caf7d;
+    --bad:#c25a52;
+    --line: rgba(231,242,236,0.14);
+    --radius: 14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0; overflow-x:hidden;}
+  body{
+    background:
+      radial-gradient(1200px 700px at 85% -10%, rgba(127,209,200,0.10), transparent 60%),
+      radial-gradient(900px 600px at -10% 110%, rgba(95,184,138,0.08), transparent 60%),
+      var(--bg-0);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    line-height:1.55;
+  }
+  .wrap{
+    max-width:820px;
+    margin:0 auto;
+    padding:36px 20px 90px;
+    width:100%;
+  }
+
+  .ornament{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    margin:18px 0 30px;
+    color:var(--gold-dim);
+  }
+  .ornament svg{ width:120px; height:16px; flex-shrink:0; }
+  .ornament .line{ flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--line), transparent); }
+
+  header.top{ text-align:center; }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.22em;
+    font-size:11.5px;
+    color:var(--turquoise);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  h1{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:clamp(28px, 5vw, 42px);
+    margin:0 0 8px;
+    letter-spacing:.01em;
+  }
+
+  .start-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px 28px;
+    margin-top:20px;
+  }
+  .start-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+    margin:22px 0 26px;
+  }
+  .stat{
+    text-align:center;
+    padding:16px 8px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:rgba(255,255,255,0.03);
+  }
+  .stat b{
+    display:block;
+    font-family:'Playfair Display',serif;
+    font-size:26px;
+    color:var(--gold);
+  }
+  .stat span{ font-size:12px; color:var(--ink-dim); }
+
+  button{ font-family:'Inter',sans-serif; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+  .btn{
+    position:relative;
+    z-index:2;
+    display:inline-block;
+    background:var(--gold);
+    color:#17231f;
+    border:none;
+    font-weight:700;
+    font-size:15px;
+    padding:14px 26px;
+    border-radius:9px;
+    transition:transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 6px 18px rgba(0,0,0,0.18);
+  }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn.ghost{
+    background:transparent;
+    color:var(--ink);
+    border:1px solid var(--line);
+    box-shadow:none;
+    font-weight:600;
+  }
+  .btn.ghost:hover{ border-color:var(--gold-dim); }
+  .btn:disabled{ opacity:.4; cursor:not-allowed; transform:none; box-shadow:none; }
+
+  .progress-wrap{ margin-bottom:26px; }
+  .progress-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    font-size:12.5px;
+    color:var(--ink-dim);
+    margin-bottom:8px;
+    letter-spacing:.03em;
+  }
+  .progress-row b{ color:var(--gold); font-weight:700; }
+  .bar{
+    height:5px;
+    border-radius:4px;
+    background:rgba(255,255,255,0.08);
+    overflow:hidden;
+  }
+  .bar-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--turquoise), var(--gold));
+    transition:width .35s ease;
+  }
+
+  .passage{
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-left:3px solid var(--turquoise);
+    border-radius:10px;
+    padding:20px 22px;
+    margin-bottom:22px;
+    font-size:14.5px;
+    color:var(--ink-dim);
+  }
+  .passage-title{
+    font-family:'Playfair Display',serif;
+    color:var(--turquoise);
+    font-weight:700;
+    font-size:16px;
+    margin:0 0 10px;
+  }
+  .passage p{ margin:0 0 12px; }
+  .passage p:last-child{ margin-bottom:0; }
+
+  .qcard{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 26px;
+  }
+  .qnum{
+    font-family:'Playfair Display',serif;
+    color:var(--gold-dim);
+    font-size:13px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .qtype-tag{
+    font-family:'Inter',sans-serif;
+    font-size:10.5px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    padding:2px 9px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.06);
+    color:var(--turquoise);
+    border:1px solid var(--line);
+  }
+  .qtext{
+    font-size:19px;
+    font-weight:500;
+    margin:0 0 18px;
+    color:var(--ink);
+  }
+  .qimage{
+    max-width:100%;
+    border-radius:10px;
+    border:1px solid var(--line);
+    margin:0 0 20px;
+    display:block;
+  }
+  .qhint{
+    font-size:13px;
+    color:var(--ink-dim);
+    margin:-10px 0 18px;
+    font-style:italic;
+  }
+  .options{ display:flex; flex-direction:column; gap:10px; }
+  .option{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px 14px;
+    padding:14px 16px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:rgba(255,255,255,0.02);
+    transition:border-color .15s, background .15s;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .option:hover{ border-color:var(--gold-dim); background:rgba(255,255,255,0.05); }
+  .option.selected{ border-color:var(--gold); background:rgba(255,255,255,0.07); }
+  .option.correct-answer{ border-color:var(--good); background:rgba(76,175,125,0.12); }
+  .option.wrong-answer{ border-color:var(--bad); background:rgba(194,90,82,0.12); }
+  .option .letter{
+    width:30px; height:30px; flex-shrink:0;
+    border-radius:50%;
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:13px; color:var(--ink-dim);
+  }
+  .option.selected .letter{ border-color:var(--gold); color:var(--gold); }
+  .option.correct-answer .letter{ border-color:var(--good); color:var(--good); }
+  .option.wrong-answer .letter{ border-color:var(--bad); color:var(--bad); }
+  .option .otext{ font-size:15px; flex:1 1 160px; min-width:0; }
+  .option .tag{
+    margin-left:auto;
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    white-space:nowrap;
+  }
+  .tag.good{ color:var(--good); }
+  .tag.bad{ color:var(--bad); }
+
+  .option .box{
+    width:22px;height:22px;flex-shrink:0;
+    border-radius:6px;
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    color:transparent;
+    font-size:14px;font-weight:800;
+  }
+  .option.selected .box{ border-color:var(--gold); color:var(--gold); background:rgba(211,165,58,0.12); }
+  .option.selected .box::after{ content:"✓"; }
+  .option.correct-answer .box{ border-color:var(--good); color:var(--good); background:rgba(76,175,125,0.12); }
+  .option.correct-answer .box::after{ content:"✓"; }
+  .option.wrong-answer .box{ border-color:var(--bad); color:var(--bad); background:rgba(194,90,82,0.12); }
+  .option.wrong-answer .box::after{ content:"✕"; }
+
+  .match-block{ margin-bottom:18px; }
+  .match-item-label{
+    font-size:14.5px;
+    font-weight:700;
+    color:var(--gold);
+    margin:0 0 8px;
+  }
+  .match-pool{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:18px;
+  }
+  .match-pool .option{
+    flex:1 1 auto;
+    min-width:120px;
+    padding:10px 14px;
+  }
+  .match-pool .option .otext{ font-size:14px; }
+
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:26px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .dot-count{ font-size:13px; color:var(--ink-dim); }
+
+  .score-hero{ text-align:center; padding:38px 20px 30px; }
+  .score-num{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(52px,10vw,78px);
+    color:var(--gold);
+    line-height:1;
+    margin:0;
+  }
+  .score-label{ color:var(--ink-dim); font-size:14px; margin-top:8px; }
+  .score-msg{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:19px;
+    margin-top:16px;
+    color:var(--turquoise);
+  }
+  .review-item{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:20px 22px;
+    margin-bottom:14px;
+  }
+  .review-head{ display:flex; align-items:center; gap:10px; margin-bottom:6px; flex-wrap:wrap; }
+  .badge{
+    font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em;
+    padding:3px 9px; border-radius:20px;
+  }
+  .badge.ok{ background:rgba(76,175,125,0.15); color:var(--good); }
+  .badge.no{ background:rgba(194,90,82,0.15); color:var(--bad); }
+  .review-q{ font-weight:500; font-size:15.5px; margin:0 0 10px; }
+
+  .actions-row{ display:flex; gap:12px; justify-content:center; margin-top:28px; flex-wrap:wrap; }
+  .hidden{ display:none !important; }
+  footer{ text-align:center; color:var(--ink-dim); font-size:12.5px; margin-top:50px; letter-spacing:.03em; }
+
+  @media (max-width:600px){
+    .wrap{ padding:24px 14px 70px; }
+    h1{ font-size:26px; }
+    .ornament svg{ width:80px; }
+    .start-card{ padding:22px 18px; }
+    .start-grid{ grid-template-columns:repeat(3,1fr); gap:8px; }
+    .stat{ padding:10px 4px; }
+    .stat b{ font-size:19px; }
+    .stat span{ font-size:10.5px; }
+    .qcard{ padding:20px 16px; }
+    .qtext{ font-size:16.5px; margin-bottom:14px; }
+    .qnum{ font-size:12px; }
+    .passage{ padding:16px 16px; font-size:13.5px; }
+    .option{ padding:12px 12px; }
+    .option .letter, .option .box{ width:26px; height:26px; font-size:12px; }
+    .option .otext{ font-size:14px; }
+    .btn{ font-size:14px; padding:13px 20px; width:100%; text-align:center; }
+    .nav-row{ justify-content:center; }
+    .nav-row .btn, .nav-row .btn.ghost{ flex:1 1 auto; width:auto; min-width:110px; }
+    .progress-row{ font-size:11.5px; }
+    .score-num{ font-size:52px; }
+    .actions-row .btn{ width:auto; min-width:180px; }
+  }
+  @media (max-width:360px){
+    h1{ font-size:22px; }
+    .stat b{ font-size:16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="eyebrow">Деңгей анықтау тесті</div>
+    <h1>Биология</h1>
+  </header>
+
+  <div class="ornament">
+    <div class="line"></div>
+    <svg viewBox="0 0 120 16" fill="none"><path d="M2 14 C 10 2, 18 2, 24 8 C 30 14, 38 14, 44 8 C 50 2, 58 2, 60 8 C 62 2, 70 2, 76 8 C 82 14, 90 14, 96 8 C 102 2, 110 2, 118 14" stroke="#3d7a5c" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <div class="line"></div>
+  </div>
+
+  <section id="start-screen">
+    <div class="start-card">
+      <div class="start-grid">
+        <div class="stat"><b>40</b><span>сұрақ</span></div>
+        <div class="stat"><b>3</b><span>тапсырма түрі</span></div>
+        <div class="stat"><b>2</b><span>мәтінмен жұмыс</span></div>
+      </div>
+      <p style="color:var(--ink-dim); font-size:14.5px; margin-bottom:24px;">
+        Тест бір жауапты, бірнеше жауапты жəне сəйкестендіру тапсырмаларынан тұрады. Соңында толық шолу мен ұпайыңызды көресіз.
+      </p>
+      <button type="button" class="btn" id="startBtn">Тестті бастау</button>
+    </div>
+  </section>
+
+  <section id="quiz-screen" class="hidden">
+    <div class="progress-wrap">
+      <div class="progress-row">
+        <span>Сұрақ <b id="qIndexLabel">1</b> / 40</span>
+        <span id="answeredLabel">Жауап берілді: 0</span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="barFill" style="width:5%"></div></div>
+    </div>
+
+    <div id="passageSlot"></div>
+
+    <div class="qcard">
+      <div class="qnum"><span id="qNumTag">СҰРАҚ 1</span><span class="qtype-tag" id="qTypeTag"></span></div>
+      <p class="qtext" id="qText"></p>
+      <div id="qImageSlot"></div>
+      <div id="qHintSlot"></div>
+      <div id="questionBody"></div>
+    </div>
+
+    <div class="nav-row">
+      <button type="button" class="btn ghost" id="prevBtn">← Артқа</button>
+      <span class="dot-count" id="progressText"></span>
+      <button type="button" class="btn" id="nextBtn">Келесі →</button>
+    </div>
+  </section>
+
+  <section id="results-screen" class="hidden">
+    <div class="score-hero">
+      <p class="score-num"><span id="scoreCorrect">0</span>/40</p>
+      <p class="score-label">дұрыс жауап</p>
+      <p class="score-msg" id="scoreMsg"></p>
+    </div>
+    <div class="ornament">
+      <div class="line"></div>
+      <svg viewBox="0 0 120 16" fill="none"><path d="M2 14 C 10 2, 18 2, 24 8 C 30 14, 38 14, 44 8 C 50 2, 58 2, 60 8 C 62 2, 70 2, 76 8 C 82 14, 90 14, 96 8 C 102 2, 110 2, 118 14" stroke="#3d7a5c" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <div class="line"></div>
+    </div>
+    <div id="reviewList"></div>
+    <div class="actions-row">
+      <button type="button" class="btn" id="restartBtn">Қайта тапсыру</button>
+    </div>
+  </section>
+
+  <footer>Биология — деңгей анықтау тесті · GLUCOSE материалдары негізінде</footer>
+</div>
+
+<script>
+const LETTERS = ['A','B','C','D','E','F'];
+
+const PASSAGES = {"central_nervous": {"title": "Орталық жүйке жүйесі", "paragraphs": ["Орталық жүйке жүйесіне ми мен жұлын кіреді. Орталық жүйке жүйесінің басты және арнайы қызметі – іс жүзінде біздің барлық әрекетімізге жауап қайтаратын рефлекстерді жүзеге асыру. Орталық жүйке жүйесі барлық қалған мүшелермен және жүйелермен шеткі жүйке жүйесі арқылы байланысады, оларға бас сүйек-ми жүйкелері және жұлын жүйкелері жатады."]}};
+
+const QUESTIONS = [{"type": "single", "text": "Антиденелердің антигенге әсер ету сипатының коагуляциялаушы тобына жатады", "options": ["антитоксиндер", "преципитиндер", "гемолизиндер", "бактериолизиндер"], "correct": 1}, {"type": "single", "text": "Галактоза қалдықтарынан құралған зат", "options": ["Инулин", "Целлюлоза", "Пектинді заттар", "Крахмал"], "correct": 2}, {"type": "single", "text": "Шегірткенің реңі жапырақ түсімен бірдей болуы", "options": ["Еліктеуіш", "Бөлшектену", "Көлегейлену", "Бүркеніш"], "correct": 3}, {"type": "single", "text": "Жасуша орталығының центриольдері жасуша полюсіне тартылып, бөліну ұршығы түзіледі", "options": ["Профаза", "Метафаза", "Анафаза", "Телофаза"], "correct": 0}, {"type": "single", "text": "Ферменттердің электр химиялық қасиеті", "options": ["Ферменттердің төмен арнайылығы", "Изоэлектрлік нүктесі", "Жартылай өткізгіш мембраналар арқылы өтуі", "Су тартатын заттардың әрекеті кезінде өз белсенділіктерін жоғалтуы"], "correct": 1}, {"type": "single", "text": "Қарапайым нәруыздар тобына жатады", "options": ["Протеогликандар", "Казеин", "Родопсин", "Глютелин"], "correct": 3}, {"type": "single", "text": "Гендік инженерия техникасының 3-ші жүйесі", "options": ["Қажетті генді бөліп алу", "Генетикалық элементтерге ендіру", "Реципиент-организміне вектор енгізу", "Гендерді идентификациялау және іріктеу"], "correct": 2}, {"type": "single", "text": "Әрбір сперматоциттен төрт сперматозоид жетіледі", "options": ["Көбею кезеңі", "Қалыптасу кезеңі", "Пісіп-жетілу кезеңі", "Өсу кезеңі"], "correct": 1}, {"type": "single", "text": "ТАТА-бокс орналасады", "options": ["Терминаторда", "Старттық кодонда", "Промоторда", "РНҚ-полимеразада"], "correct": 2}, {"type": "single", "text": "ДНҚ-ның РНҚ-дан айырмашылығы", "options": ["Бір тізбекті", "Трансляция үшін матрица", "Генетикалық ақпаратты сақтайды", "Нәруыз синтезіне жауапты"], "correct": 2}, {"type": "single", "text": "Транскрипциялық репроссорды бұғаттайды", "options": ["ДНҚ репликациясы", "ДНҚ метилденуі", "ДНҚ репарациясы", "ДНҚ рекомбинациясы"], "correct": 1}, {"type": "single", "text": "Балалардың көздерінде болатын ісік ауруы", "options": ["Ретинобластома", "Ретровирус", "Дюшен миодистрофиясы", "Шизофрения"], "correct": 0}, {"type": "single", "text": "м-РНҚ кодондары мен нәруыздағы аминқыщқылдарының сызықтық реттілігінің сәйкестігі", "options": ["Арнайылылық", "Коллинеарлылық", "Триплеттілік", "Үзіліссіздік"], "correct": 1}, {"type": "single", "text": "Голдьжи аппаратының ЭПТ-ға қараған жағы", "options": ["Дистальды", "Транс полюстік", "Қалыптастырушы", "Жетілген"], "correct": 2}, {"type": "single", "text": "Сіңір үзілген кездегі бұлшықеттің жиырылуы", "options": ["Изотоникалық", "Ауксотоникалық", "Изометриялық", "Сонометриялық"], "correct": 0}, {"type": "single", "text": "Хемосинтез процесін ашқан ғалым", "options": ["И. Мечников", "С. Виноградский", "А. Курсанов", "П. Павлов"], "correct": 1}, {"type": "single", "text": "Заттардың мембрана арқылы басқа қосылыстарға тәуелсіз тасымалдануы", "options": ["Симпорт", "Юнипорт", "Антпипорт", "Апопласт"], "correct": 1}, {"type": "single", "text": "3-трофикалық деңгейді құрайды", "options": ["I реттік консументтер", "II реттік консументтер", "III реттік консументтер", "IV реттік консументтер"], "correct": 1}, {"type": "single", "text": "Бір белгінің дамуын қуаттайтын бернеше аллельді емес гендердің бірігіп қызмет атқаруы", "options": ["Эпистаз", "Комплементарлы", "Фенотип", "Полимерия"], "correct": 3}, {"type": "single", "text": "АТФ молекула құрамындағы фосфат топтары арасындағы байланыс", "options": ["3-5-фосфодиэфирлі", "Макроэргиялық", "Сутектік", "Вандер-Ваальс күші"], "correct": 1}, {"type": "single", "text": "1 грамм нәруыз ыдырағанда бөлінетін энергия мөлшері", "options": ["17,8 кДж", "23,4 кДж", "38,9 кДж", "36,6 кДж"], "correct": 0}, {"type": "single", "text": "Нуклеотидтің орташа молекулалық массасы", "options": ["567", "456", "345", "234"], "correct": 2}, {"type": "single", "text": "Трипоносомадан алынатын ісікке қарсы препарат", "options": ["Амилаза", "Лизин", "Круцин", "Мелазин"], "correct": 2}, {"type": "single", "text": "Антибиотик алынуға қолданылатын саңырауқұлақ", "options": ["Азолла", "Спирулина", "Цефалоспорин", "Мендруин"], "correct": 2}, {"type": "single", "text": "Сүт құрамындағы фосфопротеин", "options": ["Казеин", "Фосфофруктокиназа", "Ретиноцит", "Родопсин"], "correct": 0}, {"type": "single", "text": "Қозғалыс және сезімтал орталықтары орналасқан ортаңғы мидың бөлігі", "options": ["Көру төмпешігі", "Қызыл ядро мен қара зат", "Төмпешікасты аймақ", "Солғын дене"], "correct": 1, "passage": "central_nervous"}, {"type": "single", "text": "Самай және төбе бөліктерін ажыратады", "options": ["Бүйірлік жүлге", "Төбе-шүйдеаралық жүлге", "Самайлық жүлге", "Орталық жүлге"], "correct": 0, "passage": "central_nervous"}, {"type": "single", "text": "Ми діңіне кірмейтін ми бөлімі", "options": ["Сопақша ми", "Ортаңғы ми", "Үлкен ми сыңарлары", "Аралық ми"], "correct": 2, "passage": "central_nervous"}, {"type": "single", "text": "Мидың сол жақ бөлімі жауап береді", "options": ["Логикалық ойлауға", "Шығармашылыққа", "Кеңістіктік-бейнелі ойлауға", "Музыкаға бейімділікке"], "correct": 0, "passage": "central_nervous"}, {"type": "single", "text": "Мойын-иықтан шығатын жұлын иірімдері басқарады", "options": ["Сегізкөз", "Ортан жілік", "Кәрі жілік", "Құйымшақ"], "correct": 2, "passage": "central_nervous"}, {"type": "match", "text": "Тасымалдану түрлерін бір-бірімен сәйкестендіріңіз", "items": ["Енжар", "Активті"], "options": ["Апопласт", "Диффузия", "Экзоцитоз", "Суберин"], "correct": [1, 2]}, {"type": "match", "text": "Тасымалдану түрлерін бір-бірімен сәйкестендіріңіз", "items": ["Баяу", "Жылдам"], "options": ["Пачини", "Паскель", "Кельвин", "Руффин"], "correct": [3, 0]}, {"type": "match", "text": "А.И.Опарин бойынша тіршіліктің қалыптасуының кезеңдерін сәйкестендіріңіз", "items": ["ІІ кезең", "ІІІ кезең"], "options": ["Коацерваттар эволюциясы", "Коацерват регенерациясы", "Коацерваттар пролиферациясы", "Коацервация процесі"], "correct": [3, 0]}, {"type": "match", "text": "Біржасушалылардың қозғалу мүшелерін сәйкестендіріңіз", "items": ["Кірпікшелер", "Жалғанаяқтар"], "options": ["Инфузория", "Эвглена", "Амеба", "Қандала"], "correct": [0, 2]}, {"type": "match", "text": "Сүйек түрлерін сәйкестендіріңіз", "items": ["Жалпақ сүйек", "Түтікті сүйек"], "options": ["Толарсақ", "Тоқпан", "Білезік", "Төссүйек"], "correct": [3, 1]}, {"type": "multi", "text": "Транскрипция принциптері", "options": ["Комплементарлық", "Параллельдік", "Биполярлық", "Симметриялық", "Бастамасыздық", "Униполярлық"], "correct": [0, 4, 5]}, {"type": "multi", "text": "Электрмагниттік сәуленудің негізгі сипаттамалары", "options": ["Толқын жиілігі", "Толқын ұзындығы", "Толқын серпінісі", "Толқын сәулеленуі", "Толқын поляризациясы", "Толқын жылдамдығы"], "correct": [0, 1, 4]}, {"type": "multi", "text": "Биоинформатиканың негізгі бағыттары", "options": ["Графикалық геномика", "Тізбектер биоинформатикасы", "Компьютерлік геномика", "Құрылымдық геномика", "Сатылы биоинформатика", "Есептеуші геномика"], "correct": [1, 2]}, {"type": "multi", "text": "Эпштейн-Барр вирусы осы ауруларды қоздырады", "options": ["Ретинобластоманы", "В және С гепатиті", "Беркит лимфомасы", "Көмейдегі обырды", "Папилломаны", "Мұрын қуысындағы обырды"], "correct": [2, 3]}, {"type": "multi", "text": "Жыныспен тіркескен белгілердің тұқымқуалау типтерінің белгілері", "options": ["Аурулар келесі ұрпақта Х хромосомада көрінеді", "Науқас ер адамнан тек ұлдарына беріледі", "Науқас ер адамдан тек қыздарына беріледі", "Аурулар келесі ұрпақта У хромосомада көрінеді", "Науқас әйелден әрі ұлдарына, әрі қыздарына беріледі", "Науқас әйелден тек қыздарына беріледі"], "correct": [0, 2, 4]}];
+
+let current = 0;
+// answers[i] shape depends on QUESTIONS[i].type:
+//  single -> number|null
+//  multi  -> array of selected indices
+//  match  -> array (len = items.length) of selected option index|null
+let answers = QUESTIONS.map(q=>{
+  if(q.type==='multi') return [];
+  if(q.type==='match') return new Array(q.items.length).fill(null);
+  return null;
+});
+
+function isAnswered(i){
+  const q = QUESTIONS[i], a = answers[i];
+  if(q.type==='multi') return a.length>0;
+  if(q.type==='match') return a.some(v=>v!==null);
+  return a !== null;
+}
+
+function startQuiz(){
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  current = 0;
+  answers = QUESTIONS.map(q=>{
+    if(q.type==='multi') return [];
+    if(q.type==='match') return new Array(q.items.length).fill(null);
+    return null;
+  });
+  renderQuestion();
+}
+
+function renderPassage(key){
+  const slot = document.getElementById('passageSlot');
+  if(!key){ slot.innerHTML=''; return; }
+  const p = PASSAGES[key];
+  let html = '<div class="passage">';
+  if(p.title){ html += `<p class="passage-title">${p.title}</p>`; }
+  p.paragraphs.forEach(par => { html += `<p>${par}</p>`; });
+  html += '</div>';
+  slot.innerHTML = html;
+}
+
+const TYPE_LABEL = { single:'Бір жауап', multi:'Бірнеше жауап', match:'Сәйкестендіру' };
+const TYPE_HINT = { multi:'Дұрыс жауаптардың бәрін таңдаңыз.', match:'Әр жол үшін сәйкес нұсқаны таңдаңыз.' };
+
+function renderQuestion(){
+  const q = QUESTIONS[current];
+  document.getElementById('qIndexLabel').textContent = current+1;
+  document.getElementById('qNumTag').textContent = 'СҰРАҚ ' + (current+1);
+  document.getElementById('qTypeTag').textContent = TYPE_LABEL[q.type] || 'Бір жауап';
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('barFill').style.width = ((current+1)/QUESTIONS.length*100) + '%';
+  const answeredCount = answers.filter((_,i)=>isAnswered(i)).length;
+  document.getElementById('answeredLabel').textContent = 'Жауап берілді: ' + answeredCount;
+  document.getElementById('progressText').textContent = (current+1) + ' / ' + QUESTIONS.length;
+
+  renderPassage(q.passage);
+
+  const imgSlot = document.getElementById('qImageSlot');
+  imgSlot.innerHTML = q.image ? `<img class="qimage" src="${q.image}" alt="Сұраққа қатысты сурет">` : '';
+
+  const hintSlot = document.getElementById('qHintSlot');
+  hintSlot.innerHTML = TYPE_HINT[q.type] ? `<p class="qhint">${TYPE_HINT[q.type]}</p>` : '';
+
+  const body = document.getElementById('questionBody');
+  body.innerHTML = '';
+
+  if(q.type === 'match'){
+    q.items.forEach((itemLabel, itemIdx)=>{
+      const block = document.createElement('div');
+      block.className = 'match-block';
+      const lbl = document.createElement('p');
+      lbl.className = 'match-item-label';
+      lbl.textContent = (itemIdx+1) + '. ' + itemLabel;
+      block.appendChild(lbl);
+      const pool = document.createElement('div');
+      pool.className = 'match-pool';
+      q.options.forEach((opt, optIdx)=>{
+        const div = document.createElement('div');
+        div.className = 'option' + (answers[current][itemIdx]===optIdx ? ' selected':'');
+        div.innerHTML = `<span class="letter">${LETTERS[optIdx]}</span><span class="otext">${opt}</span>`;
+        div.addEventListener('click', ()=>{ answers[current][itemIdx]=optIdx; renderQuestion(); });
+        pool.appendChild(div);
+      });
+      block.appendChild(pool);
+      body.appendChild(block);
+    });
+  } else {
+    const list = document.createElement('div');
+    list.className = 'options';
+    q.options.forEach((opt, i)=>{
+      const div = document.createElement('div');
+      const isMulti = q.type === 'multi';
+      const selected = isMulti ? answers[current].includes(i) : answers[current]===i;
+      div.className = 'option' + (selected ? ' selected':'');
+      const marker = isMulti ? `<span class="box"></span>` : `<span class="letter">${LETTERS[i]}</span>`;
+      div.innerHTML = `${marker}<span class="otext">${opt}</span>`;
+      div.addEventListener('click', ()=>{
+        if(isMulti){
+          const arr = answers[current];
+          const pos = arr.indexOf(i);
+          if(pos>=0) arr.splice(pos,1); else arr.push(i);
+        } else {
+          answers[current] = i;
+        }
+        renderQuestion();
+      });
+      list.appendChild(div);
+    });
+    body.appendChild(list);
+  }
+
+  document.getElementById('prevBtn').disabled = current===0;
+  document.getElementById('nextBtn').textContent = current===QUESTIONS.length-1 ? 'Аяқтау' : 'Келесі →';
+}
+
+function prevQuestion(){ if(current>0){ current--; renderQuestion(); } }
+function nextQuestion(){
+  if(current < QUESTIONS.length-1){ current++; renderQuestion(); }
+  else { showResults(); }
+}
+
+function arraysEqualAsSets(a,b){
+  if(a.length!==b.length) return false;
+  const sa = [...a].sort().join(',');
+  const sb = [...b].sort().join(',');
+  return sa===sb;
+}
+
+function isQuestionCorrect(i){
+  const q = QUESTIONS[i], a = answers[i];
+  if(q.type==='single') return a===q.correct;
+  if(q.type==='multi') return arraysEqualAsSets(a, q.correct);
+  if(q.type==='match') return q.correct.every((c,idx)=>a[idx]===c);
+  return false;
+}
+
+function showResults(){
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('results-screen').classList.remove('hidden');
+
+  let correctCount = 0;
+  QUESTIONS.forEach((q,i)=>{ if(isQuestionCorrect(i)) correctCount++; });
+  document.getElementById('scoreCorrect').textContent = correctCount;
+
+  const pct = correctCount / QUESTIONS.length;
+  let msg;
+  if(pct === 1) msg = "Тамаша! Барлық сұраққа дұрыс жауап бердіңіз.";
+  else if(pct >= 0.8) msg = "Өте жақсы нәтиже — материалды жақсы меңгергенсіз.";
+  else if(pct >= 0.6) msg = "Жаман емес, бірақ қайталайтын тұстар бар.";
+  else if(pct >= 0.4) msg = "Материалды тағы бір рет оқып шыққан жөн.";
+  else msg = "Қауіп етпеңіз — қайта тапсырып, білімді бекітіңіз.";
+  document.getElementById('scoreMsg').textContent = msg;
+
+  const reviewList = document.getElementById('reviewList');
+  reviewList.innerHTML = '';
+  QUESTIONS.forEach((q,i)=>{
+    const ok = isQuestionCorrect(i);
+    const item = document.createElement('div');
+    item.className = 'review-item';
+
+    let bodyHtml = '';
+    if(q.type === 'match'){
+      q.items.forEach((itemLabel, itemIdx)=>{
+        const userSel = answers[i][itemIdx];
+        const correctIdx = q.correct[itemIdx];
+        bodyHtml += `<p class="match-item-label">${itemIdx+1}. ${itemLabel}</p><div class="options">`;
+        q.options.forEach((opt, optIdx)=>{
+          let cls = 'option';
+          let tag = '';
+          if(optIdx===correctIdx){ cls+=' correct-answer'; tag='<span class="tag good">Дұрыс</span>'; }
+          else if(optIdx===userSel){ cls+=' wrong-answer'; tag='<span class="tag bad">Сіздің жауабыңыз</span>'; }
+          bodyHtml += `<div class="${cls}"><span class="letter">${LETTERS[optIdx]}</span><span class="otext">${opt}</span>${tag}</div>`;
+        });
+        bodyHtml += '</div>';
+      });
+    } else {
+      const isMulti = q.type === 'multi';
+      bodyHtml += '<div class="options">';
+      q.options.forEach((opt, optIdx)=>{
+        const isCorrectOpt = isMulti ? q.correct.includes(optIdx) : optIdx===q.correct;
+        const isUserOpt = isMulti ? answers[i].includes(optIdx) : answers[i]===optIdx;
+        let cls = 'option';
+        let tag = '';
+        if(isCorrectOpt){ cls+=' correct-answer'; tag='<span class="tag good">Дұрыс</span>'; }
+        else if(isUserOpt){ cls+=' wrong-answer'; tag='<span class="tag bad">Сіздің жауабыңыз</span>'; }
+        const marker = isMulti ? `<span class="box"></span>` : `<span class="letter">${LETTERS[optIdx]}</span>`;
+        bodyHtml += `<div class="${cls}">${marker}<span class="otext">${opt}</span>${tag}</div>`;
+      });
+      bodyHtml += '</div>';
+    }
+
+    item.innerHTML = `
+      <div class="review-head">
+        <span class="badge ${ok?'ok':'no'}">${ok?'Дұрыс':'Қате'}</span>
+        <span style="color:var(--ink-dim); font-size:12.5px;">Сұрақ ${i+1} · ${TYPE_LABEL[q.type]||''}</span>
+      </div>
+      <p class="review-q">${q.text}</p>
+      ${q.image ? `<img class="qimage" src="${q.image}" alt="">` : ''}
+      ${bodyHtml}
+    `;
+    reviewList.appendChild(item);
+  });
+
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function restartQuiz(){
+  document.getElementById('results-screen').classList.add('hidden');
+  document.getElementById('start-screen').classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('startBtn').addEventListener('click', startQuiz);
+document.getElementById('prevBtn').addEventListener('click', prevQuestion);
+document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+document.getElementById('restartBtn').addEventListener('click', restartQuiz);
+</script>
+</body>
+</html>
