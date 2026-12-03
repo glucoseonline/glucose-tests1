@@ -358,6 +358,10 @@ function sendTG(total,pct,ss,timeUp){
   let lines='';ss.forEach(s=>{lines+=s.emoji+' '+s.name+': '+s.c+'/'+s.max+'\n';});
   const msg='📊 *'+NUSKA+'*\n━━━━━━━━━━━━━\n👤 *Аты:* '+name+'\n📱 *Тел:* '+(phone||'—')+'\n🕐 *Уақыт:* '+dt+'\n⏱ '+(timeUp?'Уақыт бітті ⌛':'Аяқтады ✅')+'\n━━━━━━━━━━━━━\n'+lines+'━━━━━━━━━━━━━\n'+medal+' *'+total+'/'+MAX+' ('+pct+'%)*';
   fetch('https://api.telegram.org/bot'+BOT+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CHAT,text:msg,parse_mode:'Markdown'})}).catch(()=>{});
+  // GLUCOSE WhatsApp-бот: нәтижені оқушының WhatsApp чатына жібереді (ref — сілтемедегі оқушының жеке коды).
+  try{const det={};ss.forEach(s=>{det[s.name]=s.c+'/'+s.max;});
+  fetch('https://glucose.kzboard.online/api/test-result',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},
+    body:JSON.stringify({ref:new URLSearchParams(location.search).get('ref')||undefined,name:name,phone:phone||undefined,test:NUSKA,score:total,max_score:MAX,details:det,time_up:!!timeUp})}).catch(()=>{});}catch(e){}
 }
 </script>
 </body>
